@@ -1,0 +1,118 @@
+<style>
+    :root {
+        --primary-color: #00C4CC;
+        --primary-dark: #00a8b0;
+        --text-color: #333;
+        --light-gray: #f5f5f5;
+        --border-color: #ddd;
+        --success-bg: #d4edda;
+        --success-text: #155724;
+        --error-bg: #f8d7da;
+        --error-text: #721c24;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--light-gray);
+    }
+    
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 600;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0, 196, 204, 0.2);
+    }
+    
+    textarea {
+        height: 150px;
+        resize: vertical;
+    }
+    
+    button {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: background 0.3s ease, transform 0.2s ease;
+        display: block;
+        width: 100%;
+    }
+    
+    button:hover {
+        background: var(--primary-dark);
+    }
+    
+    button:active {
+        transform: scale(0.98);
+    }
+    
+    .flash-message {
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 6px;
+        font-weight: 500;
+        border: 1px solid transparent;
+    }
+    
+    .success {
+        background: var(--success-bg);
+        color: var(--success-text);
+        border-color: #c3e6cb;
+    }
+    
+    .error {
+        background: var(--error-bg);
+        color: var(--error-text);
+        border-color: #f5c6cb;
+    }
+    
+    @media (max-width: 768px) {
+        body {
+            padding: 1rem;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+        }
+    }
+</style>

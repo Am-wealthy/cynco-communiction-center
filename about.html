@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Cynco Communication Center</title>
+    <style>
+        /* ===== Reuse Your Existing Styles ===== */
+        :root {
+            --primary: #00C4CC;  /* Canva teal */
+            --secondary: #2B4CFF; /* Canva blue */
+            --accent: #FF5C5C;   /* Canva red */
+            --light: #F8FAFF;
+            --dark: #2A2D34;
+            --gray: #E6E9F2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Navigation - Same as Homepage */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,196,204,0.3);
+        }
+
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 80px 5%;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .mission-section, .team-section, .values-section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .mission-section {
+            background: white;
+        }
+        
+        .team-section {
+            background: var(--gray);
+        }
+        
+        .values-section {
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .mission-content, .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .mission-image, .team-member img {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 5px solid var(--light);
+        }
+        
+        .value-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer - Canva Style */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 5%;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #B8BAC5;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #3E4047;
+            color: #B8BAC5;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Cynco<span>Comm</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="about.html" class="active">About</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="index.html#signup" class="cta-button">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <h1>Our Story</h1>
+        <p>Connecting communities through technology and creativity since 2015</p>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="mission-content">
+            <div>
+                <div class="section-title">
+                    <h2>Our Mission</h2>
+                </div>
+                <p>At Cynco Communication Center, we bridge the gap between technology and daily life by providing integrated solutions that empower our community. From cutting-edge music production to essential tech services, we're your one-stop hub for digital and lifestyle needs.</p>
+                <p>Founded in Lagos, Nigeria, we've grown from a small communication shop to a multi-service center serving thousands of satisfied customers.</p>
+                <a href="index.html#services" class="cta-button" style="margin-top: 20px;">Explore Our Services</a>
+            </div>
+            <img src="../cynco communication/image/32.jpg" alt="Our Shop" class="mission-image">
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="section-title">
+            <h2>Meet The Team</h2>
+            <p>The passionate people behind Cynco</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="../cynco communication/image/maggi.jpg" alt="Founder">
+                <h3>Bobo Ike</h3>
+                <p>Founder & CEO</p>
+                <p>With 10+ years in tech and music production</p>
+            </div>
+            <div class="team-member">
+                <img src="../cynco communication/image/32.jpg" alt="Music Director">
+                <h3>Chioma Eze</h3>
+                <p>Music Director</p>
+                <p>Professional sound engineer and instructor</p>
+            </div>
+            <div class="team-member">
+                <img src="../cynco communication/image/maggi.jpg" alt="Tech Manager">
+                <h3>Emeka Okafor</h3>
+                <p>Tech Manager</p>
+                <p>Specialist in device repairs and networks</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="section-title">
+            <h2>Our Core Values</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Community First</h3>
+                <p>We prioritize local needs and build lasting relationships with our customers.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Innovation</h3>
+                <p>Constantly evolving our services to meet changing technological demands.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-medal"></i></div>
+                <h3>Quality</h3>
+                <p>Using premium tools and trained professionals for all services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Music Production</a></li>
+                    <li><a href="#">Tech Retail</a></li>
+                    <li><a href="#">Barber Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Cynco Communication Center. All rights reserved.</p>
+            <p>123 Service Road, Lagos | Phone: (234) 812-345-6789</p>
+        </div>
+    </footer>
+</body>
+</html>
